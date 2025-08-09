@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yass - Fotografia & Social Media</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+          --terracota: #C4704A;
+            --bege: #F5E6D3;
+            --verde-musgo: #7A8471;
+            --dourado: #D4AF37;
+            --dourado-suave: #E8D5A3;
+        }
+      
+        .font-cursive { font-family: 'Dancing Script', cursive; }
+        .font-modern { font-family: 'Inter', sans-serif; }
+        
+        .bg-terracota { background-color: var(--terracota); }
+        .bg-bege { background-color: var(--bege); }
+        .bg-verde-musgo { background-color: var(--verde-musgo); }
+        .bg-dourado { background-color: var(--dourado); }
+        
+        .text-terracota { color: var(--terracota); }
+        .text-verde-musgo { color: var(--verde-musgo); }
+        .text-dourado { color: var(--dourado); }
+        
+          .subtitle {
+            font-size: 1.8rem;
+            color: var(--terracota);
+            opacity: 0.8;
+            font-weight: 300;
+        }
+        .hero-bg {
+            background: linear-gradient(135deg, var(--bege) 0%, var(--dourado-suave) 100%);               
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .floating-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            background: rgba(218, 165, 32, 0.6);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .particle:nth-child(1) { width: 4px; height: 4px; left: 20%; animation-delay: 0s; }
+        .particle:nth-child(2) { width: 6px; height: 6px; left: 40%; animation-delay: 2s; }
+        .particle:nth-child(3) { width: 3px; height: 3px; left: 60%; animation-delay: 4s; }
+        .particle:nth-child(4) { width: 5px; height: 5px; left: 80%; animation-delay: 1s; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10%, 90% { opacity: 1; }
+            50% { transform: translateY(-10px) rotate(180deg); }
+        }
+        
+        .film-frame {
+            border: 8px solid #2c2c2c;
+            border-radius: 4px;
+            position: relative;
+        }
+        
+        .film-frame::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            right: -8px;
+            height: 8px;
+            background: repeating-linear-gradient(
+                to right,
+                #2c2c2c 0px,
+                #2c2c2c 10px,
+                transparent 10px,
+                transparent 20px
+            );
+        }
+        
+        .polaroid {
+            background: white;
+            padding: 20px 20px 60px 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transform: rotate(-2deg);
+            transition: transform 0.3s ease;
+        }
+        
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+        
+        .polaroid:nth-child(even) {
+            transform: rotate(2deg);
+        }
+        
+        .texture-bg {
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(218, 165, 32, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(143, 188, 143, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(210, 105, 30, 0.1) 0%, transparent 50%);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .stagger-1 { animation-delay: 0.2s; }
+        .stagger-2 { animation-delay: 0.4s; }
+        .stagger-3 { animation-delay: 0.6s; }
+        
+        .camera-icon {
+            width: 60px;
+            height: 40px;
+            background: #2c2c2c;
+            border-radius: 8px;
+            position: relative;
+            margin: 0 auto 20px;
+        }
+        
+        .camera-icon::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 8px;
+            background: #2c2c2c;
+            border-radius: 4px 4px 0 0;
+        }
+        
+        .camera-icon::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--dourado);
+            border-radius: 50%;
+        }
+
+ /* quem sou eu 1 */
+  .about {
+            background: linear-gradient(135deg, #F8F0E8 0%, var(--bege) 100%);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .photo-placeholder {
+            width: 300px;
+            height: 400px;
+            background: linear-gradient(135deg, var(--dourado-suave), var(--bege));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--terracota);
+            font-size: 1.2rem;
+            position: relative;
+            border: 3px solid var(--dourado);
+            box-shadow: 0 10px 30px rgba(196, 112, 74, 0.2);
+        }
+
+        .film-frame {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border: 2px dashed var(--terracota);
+            border-radius: 25px;
+            opacity: 0.3;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: var(--verde-musgo);
+            margin-bottom: 30px;
+        }
+
+        .about-text p {
+            font-size: 1.2rem;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .signature {
+            font-size: 2rem;
+            color: var(--terracota);
+            margin-top: 30px;
+        }
+
+        /* O QUE EU FAÇO */
+        .services {
+            background: linear-gradient(135deg, var(--dourado-suave) 0%, #F8F0E8 100%);
+        }
+
+        .services h2 {
+            text-align: center;
+            font-size: 2.8rem;
+            color: var(--verde-musgo);
+            margin-bottom: 60px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            border: 2px solid var(--dourado);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--terracota);
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            color: var(--verde-musgo);
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: #666;
+            font-size: 1rem;
+        }
+         /* GALERIA */
+        .gallery {
+            background: linear-gradient(135deg, var(--bege) 0%, var(--dourado-suave) 100%);
+        }
+
+        .gallery h2 {
+            text-align: center;
+            font-size: 2.8rem;
+            color: var(--verde-musgo);
+            margin-bottom: 60px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .gallery-item {
+            position: relative;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-placeholder {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, var(--dourado-suave), var(--bege));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--terracota);
+            font-size: 1.1rem;
+        }
+
+        .gallery-caption {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .gallery-caption h3 {
+            font-size: 1.3rem;
+            color: var(--verde-musgo);
+            margin-bottom: 10px;
+        }
+ 
+    </style>
+</head>
+<body class="font-modern bg-bege">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-sm z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="font-cursive text-2xl text-terracota font-bold">Yass</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-terracota transition-colors">Início</a>
+                    <a href="#about" class="text-gray-700 hover:text-terracota transition-colors">Quem sou</a>
+                    <a href="#services" class="text-gray-700 hover:text-terracota transition-colors">O que faço</a>
+                    <a href="#gallery" class="text-gray-700 hover:text-terracota transition-colors">Galeria</a>
+                    <a href="#testimonials" class="text-gray-700 hover:text-terracota transition-colors">Depoimentos</a>
+                    <a href="#contact" class="text-gray-700 hover:text-terracota transition-colors">Contato</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center justify-center relative">
+        <div class="floating-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        
+        <!-- Elementos visuais decorativos -->
+        <div class="absolute top-20 left-10 opacity-30">
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                <path d="M40 10C25 10 15 25 15 40C15 55 25 70 40 70C55 70 65 55 65 40C65 25 55 10 40 10Z" stroke="#DAA520" stroke-width="2" fill="none"/>
+                <circle cx="40" cy="30" r="3" fill="#DAA520"/>
+                <path d="M30 50C30 50 35 55 40 55C45 55 50 50 50 50" stroke="#DAA520" stroke-width="2" fill="none"/>
+            </svg>
+        </div>
+        
+        <div class="absolute bottom-20 right-10 opacity-40">
+            <div class="camera-icon"></div>
+        </div>
+        
+        <div class="absolute top-1/3 right-1/4 opacity-20">
+            <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+                <path d="M30 5L35 20L50 15L40 30L55 35L40 40L50 55L35 50L30 65L25 50L10 55L20 40L5 35L20 30L10 15L25 20L30 5Z" fill="#8FBC8F"/>
+            </svg>
+        </div>
+        
+        <div class="text-center text-3-800 z-10 max-w-4xl mx-auto px-6">
+            <h1 class="font-cursive text-5xl md:text-7xl mb-6 text-terracota  fade-in">
+                Em cada frame, uma história
+            </h1>
+            <div class="font-cursive text-6xl md:text-8xl mb-4 text-verde-musgo fade-in stagger-1">
+                Yass
+            </div>
+              <p class="subtitle">Fotografia & Social Media</p>
+          
+            
+            <div class="mt-12 fade-in stagger-3">
+                <button onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})" 
+                        class="bg-terracota/20 backdrop-blur-sm text-gray-800 px-8 py-3 rounded-full hover:bg-terracota/30 transition-all duration-300 border border-terracota/40">
+                    Descobrir meu trabalho
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUEM SOU EU -->
+    <section class="section about" id="section-1">
+       
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white texture-bg">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+ <div class="container">
+            <div class="about-content">
+                <div class="photo-placeholder">
+                    <div class="film-frame"></div>
+                    Sua foto aqui ✨
+                </div>
+            </div>
+        </div>
+                    
+                    <!-- Elementos decorativos -->
+                    <div class="absolute -bottom-4 -right-4 w-12 h-12 bg-dourado rounded-full opacity-60"></div>
+                    <div class="absolute -top-4 -left-4">
+                    </div>
+                </div>
+                
+                <div>
+                    <h2 class="font-cursive text-4xl md:text-5xl text-terracota mb-8">Quem sou eu</h2>
+                    <div class="space-y-6 text-gray-700 leading-relaxed">
+                        <p class="text-lg">
+                            Sou <span class="font-cursive text-xl text-terracota">Yass</span>, apaixonada por contar histórias reais, com emoção e estética. 
+                        </p>
+                        <p>
+                            Cada clique é um pedaço de mim: das estradas que me movem aos detalhes que poucos veem.
+                        </p>
+                        <p>
+                            Acredito que cada momento tem sua poesia, e meu trabalho é capturar essa magia através das lentes.
+                        </p>
+                    </div>
+                    
+                    <div class="mt-8 font-cursive text-2xl text-verde-musgo">
+                        ~ Yass ✨
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-bege">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-cursive text-4xl md:text-5xl text-terracota mb-4">O que eu faço</h2>
+                <p class="text-gray-600 text-lg">Transformo momentos em memórias visuais</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Fotografia -->
+                <div class="bg-white rounded-2xl p-8 text-center shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="camera-icon mb-6"></div>
+                    <h3 class="font-cursive text-2xl text-terracota mb-4">Fotografia</h3>
+                    <p class="text-gray-600 mb-6">Retratos, lugares e lifestyle com olhar único e sensível</p>
+                    <div class="text-sm text-verde-musgo">
+                        • Ensaios pessoais<br>
+                        • Fotografia de viagem<br>
+                        • Lifestyle & cotidiano
+                    </div>
+                </div>
+                
+                <!-- Edição -->
+                <div class="bg-white rounded-2xl p-8 text-center shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="w-16 h-16 mx-auto mb-6 bg-terracota rounded-lg flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-cursive text-2xl text-terracota mb-4">Edição de vídeo</h3>
+                    <p class="text-gray-600 mb-6">Reels e motion vibes que conectam e emocionam</p>
+                    <div class="text-sm text-verde-musgo">
+                        • Reels para Instagram<br>
+                        • Vídeos promocionais<br>
+                        • Motion graphics
+                    </div>
+                </div>
+                
+                <!-- Social Media -->
+                <div class="bg-white rounded-2xl p-8 text-center shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="w-16 h-16 mx-auto mb-6 bg-verde-musgo rounded-lg flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-cursive text-2xl text-terracota mb-4">Social Media</h3>
+                    <p class="text-gray-600 mb-6">Estética de feed e conteúdo que conecta</p>
+                    <div class="text-sm text-verde-musgo">
+                        • Criação de conteúdo<br>
+                        • Estética de feed<br>
+                        • Legendas que conectam
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 bg-white texture-bg">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-cursive text-4xl md:text-5xl text-terracota mb-4">Meu olhar</h2>
+                <p class="text-gray-600 text-lg">Cada imagem conta uma história</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="polaroid">
+                    <div class="aspect-square bg-gradient-to-br from-terracota/20 to-verde-musgo/20 rounded-lg flex items-center justify-center mb-4">
+                        <div class="text-center text-gray-500">
+                            <svg class="w-12 h-12 mx-auto mb-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"/>
+                            </svg>
+                            <p class="text-sm">Sua foto aqui</p>
+                        </div>
+                    </div>
+                    <p class="font-cursive text-lg text-center text-terracota">"Na estrada"</p>
+                </div>
+                
+                <div class="polaroid">
+                    <div class="aspect-square bg-gradient-to-br from-dourado/20 to-terracota/20 rounded-lg flex items-center justify-center mb-4">
+                        <div class="text-center text-gray-500">
+                            <svg class="w-12 h-12 mx-auto mb-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"/>
+                            </svg>
+                            <p class="text-sm">Sua foto aqui</p>
+                        </div>
+                    </div>
+                    <p class="font-cursive text-lg text-center text-terracota">"No detalhe"</p>
+                </div>
+                
+                <div class="polaroid">
+                    <div class="aspect-square bg-gradient-to-br from-verde-musgo/20 to-dourado/20 rounded-lg flex items-center justify-center mb-4">
+                        <div class="text-center text-gray-500">
+                            <svg class="w-12 h-12 mx-auto mb-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"/>
+                            </svg>
+                            <p class="text-sm">Sua foto aqui</p>
+                        </div>
+                    </div>
+                    <p class="font-cursive text-lg text-center text-terracota">"Poesia visual"</p>
+                </div>
+                
+                <div class="polaroid">
+                    <div class="aspect-square bg-gradient-to-br from-terracota/20 to-dourado/20 rounded-lg flex items-center justify-center mb-4">
+                        <div class="text-center text-gray-500">
+                            <svg class="w-12 h-12 mx-auto mb-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"/>
+                            </svg>
+                            <p class="text-sm">Sua foto aqui</p>
+                        </div>
+                    </div>
+                    <p class="font-cursive text-lg text-center text-terracota">"Momentos únicos"</p>
+                </div>
+                
+                <div class="polaroid">
+                    <div class="aspect-square bg-gradient-to-br from-verde-musgo/20 to-terracota/20 rounded-lg flex items-center justify-center mb-4">
+                        <div class="text-center text-gray-500">
+                            <svg class="w-12 h-12 mx-auto mb-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"/>
+                            </svg>
+                            <p class="text-sm">Sua foto aqui</p>
+                        </div>
+                    </div>
+                    <p class="font-cursive text-lg text-center text-terracota">"Luz e sombra"</p>
+                </div>
+                
+                <div class="polaroid">
+                    <div class="aspect-square bg-gradient-to-br from-dourado/20 to-verde-musgo/20 rounded-lg flex items-center justify-center mb-4">
+                        <div class="text-center text-gray-500">
+                            <svg class="w-12 h-12 mx-auto mb-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"/>
+                            </svg>
+                            <p class="text-sm">Sua foto aqui</p>
+                        </div>
+                    </div>
+                    <p class="font-cursive text-lg text-center text-terracota">"Alma em cores"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-bege">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-cursive text-4xl md:text-5xl text-terracota mb-4">Depoimentos</h2>
+                <p class="text-gray-600 text-lg">O que dizem sobre meu trabalho</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-r from-terracota to-dourado rounded-full flex items-center justify-center text-white font-bold">
+                            M
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold text-gray-900">Maria Silva</h4>
+                            <p class="text-gray-600 text-sm">Cliente</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">
+                        "comentario."
+                    </p>
+                    <div class="mt-4 text-dourado">★★★★★</div>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-r from-verde-musgo to-terracota rounded-full flex items-center justify-center text-white font-bold">
+                            J
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold text-gray-900">João Santos</h4>
+                            <p class="text-gray-600 text-sm">Empreendedor</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 italic">
+                        "comentario"
+                    </p>
+                    <div class="mt-4 text-dourado">★★★★★</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white texture-bg">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-cursive text-4xl md:text-5xl text-terracota mb-4">Vamos criar juntos?</h2>
+                <p class="text-gray-600 text-lg">Entre em contato e vamos dar vida às suas ideias</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="font-cursive text-2xl text-terracota mb-6">Fale comigo</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-verde-musgo rounded-full flex items-center justify-center mr-4">
+                                <span class="text-white">📧</span>
+                            </div>
+                            <span class="text-gray-700">contato@yass.com</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-terracota rounded-full flex items-center justify-center mr-4">
+                                <span class="text-white">📱</span>
+                            </div>
+                            <span class="text-gray-700">(11) 99999-9999</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="font-cursive text-xl text-terracota mb-4">Me siga nas redes</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-12 h-12 bg-gradient-to-r from-terracota to-dourado rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform">
+                                📷
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-gradient-to-r from-verde-musgo to-terracota rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform">
+                                📱
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-gradient-to-r from-dourado to-verde-musgo rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform">
+                                💼
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-bege rounded-2xl p-8">
+                    <div class="text-center mb-6">
+                        <div class="inline-block bg-terracota/10 text-terracota px-4 py-2 rounded-full text-sm font-medium mb-4">
+                            📧 DEMO - Formulário de Exemplo
+                        </div>
+                        <p class="text-gray-600 text-sm">Este é um formulário demonstrativo para o portfólio.</p>
+                    </div>
+                    
+                    <form class="space-y-4" onsubmit="handleContactSubmit(event)">
+                        <div>
+                            <input type="text" placeholder="Seu nome" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-terracota focus:border-transparent">
+                        </div>
+                        <div>
+                            <input type="email" placeholder="Seu email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-terracota focus:border-transparent">
+                        </div>
+                        <div>
+                            <textarea rows="4" placeholder="Conte-me sobre seu projeto..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-terracota focus:border-transparent"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-terracota to-dourado text-white py-3 px-6 rounded-lg font-semibold hover:shadow-lg transition-all duration-300">
+                            Enviar mensagem
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <div class="font-cursive text-3xl text-dourado mb-4">Yass</div>
+            <p class="text-gray-400 mb-6">Fotografia & Social Media com alma</p>
+            <p class="text-gray-500 text-sm">&copy; 2024 Yass. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Contact form handler
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const button = form.querySelector('button[type="submit"]');
+            const originalText = button.textContent;
+            
+            button.textContent = 'Enviando...';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                button.textContent = '✓ Mensagem Enviada!';
+                button.classList.add('from-green-500', 'to-green-600');
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.disabled = false;
+                    button.classList.remove('from-green-500', 'to-green-600');
+                    form.reset();
+                }, 2000);
+            }, 1000);
+        }
+
+        // Navigation active state
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('nav a[href^="#"]');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-terracota');
+                link.classList.add('text-gray-700');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.remove('text-gray-700');
+                    link.classList.add('text-terracota');
+                }
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9654f443628a1aa9',t:'MTc1MzU0Mzk5My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
